@@ -1,7 +1,7 @@
-- [Home]()
-- [Variables and Data Types](Variables-and-Data-Types)
-  - [Scalar Types](Variables-and-Data-Types#scalar-types)
-  - [Arrays](Variables-and-Data-Types#arrays)
-  - [Pointers](Variables-and-Data-Types#pointers)
-    - [Strings](Variables-and-Data-Types#strings)
-  - [Attribute Handles](Variables-and-Data-Types#attribute-handles)
+- [[Introduction|]]
+- [[Variables and Data Types]]
+  - [[Scalar Types|Variables-and-Data-Types#scalar-types]]
+  - [[Arrays|Variables-and-Data-Types#arrays]]
+  - [[Pointers|Variables-and-Data-Types#pointers]]
+    - [[Strings|Variables-and-Data-Types#strings]]
+  - [[Attribute Handles|Variables-and-Data-Types#attribute-handles]]
