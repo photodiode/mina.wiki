@@ -1,4 +1,4 @@
-- [[Introduction|]]
+- [[Home]]
 - [[Variables and Data Types]]
   - [[Scalar Types|Variables-and-Data-Types#scalar-types]]
   - [[Arrays|Variables-and-Data-Types#arrays]]
