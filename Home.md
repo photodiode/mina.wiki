@@ -1,0 +1,1 @@
+Welcome to the Mina Programming Language wiki!
