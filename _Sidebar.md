@@ -1,5 +1,5 @@
 - [Home](https://github.com/photodiode/mina/wiki)
-- [Variables and Data Types](https://github.com/photodiode/mina/wiki/Variables-and-Data-Types)
+- [Variables and Data Types](Variables-and-Data-Types)
   - [Scalar Types](https://github.com/photodiode/mina/wiki/Variables-and-Data-Types#scalar-types)
   - [Arrays](https://github.com/photodiode/mina/wiki/Variables-and-Data-Types#arrays)
   - [Pointers](https://github.com/photodiode/mina/wiki/Variables-and-Data-Types#pointers)
