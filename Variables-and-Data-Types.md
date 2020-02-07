@@ -1,7 +1,7 @@
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
-There is no special keyword like 'var' or 'let' beacause what type a variable is should be in focus.
+There is no special keyword like 'var' or 'let' because what type a variable is should be in focus.
 
 Variables are immutable by default.    
 To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
@@ -27,7 +27,7 @@ uint unsigned = 127;    // unsigned integer with the same size as the architectu
 
 ```mina
 c8  character = 'A';  // can hold all ascii characters
-c32 character = 'あ'; // can hold any unicode charater
+c32 character = 'あ'; // can hold any unicode character
 ```
 
 #### Boolean Type
@@ -41,7 +41,7 @@ bool var_b = 0;    // false
 ### Arrays
 Arrays are static, stack allocated collections of scalar variables
 ```mina
-i16 array_a[]    = [10, 20, 30];  // lenght 3, all set
+i16 array_a[]    = [10, 20, 30];  // length 3, all set
 f64 array_b[5];                   // length 5, all 0
 i32 array_c[10]  = [1, 2];        // length 10, first two set, rest 0
 u8  array_d[128] = [127...];      // length 128, set all to 127
@@ -53,7 +53,7 @@ You can get information about an array using the [attribute handles](#attribute-
 ```mina
 array_a:len     // length: 3 entries
 array_a:size    // total size: 6 bytes
-array_a[0]:size // enty size: 2 bytes
+array_a[0]:size // entry size: 2 bytes
 ```
 
 
@@ -61,7 +61,7 @@ array_a[0]:size // enty size: 2 bytes
 Pointers are defined as a special type `ptr` pointing to some memory. It also contains information about the data it points to like type, length, capacity, etc..
 
 ```mina
-ptr pointer_a = &interger_var;          // pointer to to some integer value, taking the type
+ptr pointer_a = &integer_var;          // pointer to to some integer value, taking the type
 ptr pointer_b(i16, 10);                 // allocates memory at runtime of size 10 * `i16`
 ptr pointer_c(f32, 1, 20);              // allocates memory at runtime of size 20 * `f32`, with current length set to 1
 ptr pointer_d(u8, size_var) = [255...]; // allocates memory at runtime of size 'size_var' and sets it to 255
@@ -102,7 +102,7 @@ variable:type  // type of "variable"
 func:name      // name of "func"
 array:size     // size in bytes of "array" (both stack and heap)
 array:len      // number of entries in "array"
-string:cap     // number of preallocated entries in "array"
+string:cap     // number of pre-allocated entries in "string"
 vec3:align     // alignment of members in struct type "vec3" in bytes
 vec4.z:offset  // offset of member "z" within struct type "vec4" in bytes (+bits if using bit fields)
 ```
