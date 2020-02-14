@@ -1,4 +1,5 @@
 
+
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
@@ -116,6 +117,21 @@ point.h:offset    // 8 bytes (size of f64)
 point:align       // 8 bytes (size of f64)
 v2f:size          // 16 bytes
 ```
+
+Bit fields should also be possible
+```mina
+struct bitmap {
+	u32:4	width;		// 8, 16, 24 ... 128 px
+	u32:4	height;		// 8, 16, 24 ... 128 px
+
+	u32:2	bpp;		// 1, 2, 4, 8
+	u32:2	unused;
+
+	u32:20	data_pos;	// 0 - 1048575 (1024 KiB)
+};
+```
+
+You can get information about a struct or union using the [attribute handles](#attribute-handles)
 
 
 ## Attribute Handles
