@@ -1,13 +1,17 @@
+
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
 There is no special keyword like 'var' or 'let' because what type a variable is should be in focus.
+> I get that in cases the type name isn't really relevant, like in file io where doing `let file = open("somefile.txt");` would be more convenient than looking up what the special file variable type is called e.g. `file_t file = open("somefile.txt");` but starting with the type in a declaration just seems so much more tidy to me.
 
 Variables are immutable by default.    
 To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
+> Only one thread can own and change a variable at one time. Sending a mutable variable to another function within the same thread doesn't really transfer any ownership as nothing will happen in the calling function until the called function returns.
+> This is of course different when spawning functions in new threads. More on that later. Still thinking
 
 
-### Scalar Types
+## Scalar Types
 | Size | Signed Integer | Unsigned Integer | Floating Point | Character |
 | ------ | ------ | ------ | ------ | ------ |
 | 8-bit  | `i8`   | `u8`   | `f8`   | `c8`   |
@@ -16,6 +20,8 @@ To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
 | 64-bit | `i64`  | `u64`  | `f64`  |
 | 128-bit | `i128` | `u128` |
 | Architecture | `int` | `uint` | `float`
+
+> Not sure about the native float alternative
 
 Examples of declaring variables:
 
@@ -30,7 +36,7 @@ c8  character = 'A';  // can hold all ascii characters
 c32 character = 'あ'; // can hold any unicode character
 ```
 
-#### Boolean Type
+### Boolean Type
 The boolean type `bool` can only be the values `true` and `false`, which can also be defined using `0` and `1`
 
 ```mina
@@ -38,7 +44,7 @@ bool var_a = true; // 1
 bool var_b = 0;    // false
 ```
 
-### Arrays
+## Arrays
 Arrays are static, stack allocated collections of scalar variables
 ```mina
 i16 array_a[]    = [10, 20, 30];  // length 3, all set
@@ -55,18 +61,22 @@ array_a:len     // length: 3 entries
 array_a:size    // total size: 6 bytes
 array_a[0]:size // entry size: 2 bytes
 ```
+> If the size/length/etc can't be determined at compile time an invisible variable will be made to store it
 
 
-### Pointers
+## Pointers
 Pointers are defined as a special type `ptr` pointing to some memory. It also contains information about the data it points to like type, length, capacity, etc..
+> I am proposing this to keep heap allocated memory special so you can't do dangerous things so easily with pointers. You can still do it but you have to admit you're doing something unsafe each time :\^)
+> I am wondering if it should be called something else than `ptr`, though.
 
 ```mina
-ptr pointer_a = &integer_var;          // pointer to to some integer value, taking the type
 ptr pointer_b(i16, 10);                 // allocates memory at runtime of size 10 * `i16`
 ptr pointer_c(f32, 1, 20);              // allocates memory at runtime of size 20 * `f32`, with current length set to 1
 ptr pointer_d(u8, size_var) = [255...]; // allocates memory at runtime of size 'size_var' and sets it to 255
 
 ptr string(c16) = "こんにちは！";          // allocates memory at runtime for a c16 string of the same size as the literal
+
+ptr pointer_a = &integer_var;           // pointer to to some integer value, taking the type
 
 // unsafe
 unsafe ptr pointer_x      = null;                 // void pointer to null
@@ -76,16 +86,40 @@ unsafe ptr pointer_z(my_struct, 1024) = 0xFE78A2; // points to memory location s
 You can get information about a pointer using the [attribute handles](#attribute-handles)
 
 
-#### Strings
+### Strings
 The string type `str` is an alias for `ptr(c32)`
 ```mina
 str string = "Hello";
 string.append(", World!");
 ```
+> As you can see I am wondering about built in operations for heap arrays and such.
 
 
-### Attribute Handles
-You can get information about any variable by using the attribute handles. These are in most cases calculated at compile time, except for dynamic sizes of heap allocated variables.
+## Structs and Unions
+Nothing much fancy going on here
+> Though I would like to be able to union in an anonymous array...
+```mina
+union v2f {
+	struct { f64 x, y; };
+	struct { f64 u, v; };
+	struct { f64 w, h; };
+	f64[2]; // this might be stupid
+};
+
+v2f point = {16, 42};
+
+point.x           // 16
+point.v           // 42
+point[1]          // 42 (stupid?)
+
+point.h:offset    // 8 bytes (size of f64)
+point:align       // 8 bytes (size of f64)
+v2f:size          // 16 bytes
+```
+
+
+## Attribute Handles
+You can get information about any variable by using the attribute handles. These are in most cases calculated at compile time, except for dynamic values that couldn't be determined at compile time.
 
 | Handle | Description |
 | ------ | ------ |
