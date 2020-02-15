@@ -11,7 +11,7 @@ fnc (type mut var).name(type var_a) { code }
 > Not all functions return something, so having to use `void` seems weird. Writing the return type after the function name and parameters makes more sense since it's what a function does last.
 
 > Why I've gone with `fnc` and not `fn` or `func` is pretty much just because I prefer it to be three letters, like most other keywords and built in types.
-> This is an ongoing battle for me, though. I have `struct` and `union`, so why not `func` or `funct`? ...or why aren't the former ones `stc` and `uni`, etc... Its probably best to stick to what most people are already used to.
+> This is an ongoing battle for me, though. I have `struct` and `union`, so why not `func` or `funct`? ...or why aren't the former ones `stc` and `uni`, etc... Its probably best to stick to what most people are already used to. So should I then go with `fn`?
 
 #### Function with parameters but without return value
 ```mina
