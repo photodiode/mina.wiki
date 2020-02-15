@@ -6,3 +6,4 @@
     - [[Strings|Variables-and-Data-Types#strings]]
   - [[Structs and Unions|Variables-and-Data-Types#structs-and-unions]]
   - [[Attribute Handles|Variables-and-Data-Types#attribute-handles]]
+- [[Attribute Handles]]
