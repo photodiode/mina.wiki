@@ -130,15 +130,3 @@ struct bitmap {
 ```
 
 You can get information about a struct or union using the [[attribute handles|Attribute Handles]]
-
-
-
-```mina
-variable:type  // type of "variable"
-func:name      // name of "func"
-array:size     // size in bytes of "array" (both stack and heap)
-array:len      // number of entries in "array"
-string:cap     // number of pre-allocated entries in "string"
-vec3:align     // alignment of members in struct type "vec3" in bytes
-vec4.z:offset  // offset of member "z" within struct type "vec4" in bytes (+bits if using bit fields)
-```
