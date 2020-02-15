@@ -5,4 +5,5 @@
   - [[Pointers|Variables-and-Data-Types#pointers]]
     - [[Strings|Variables-and-Data-Types#strings]]
   - [[Structs and Unions|Variables-and-Data-Types#structs-and-unions]]
+- [[Functions]]
 - [[Attribute Handles]]
