@@ -56,7 +56,7 @@ u8  array_d[128] = [127...];      // length 128, set all to 127
 c8  str_array[1, 10];               // initial length of 1, but has allocated and can be expanded to 10
 c8  str_array[]  = "Hello!";
 ```
-You can get information about an array using the [attribute handles](#attribute-handles)
+You can get information about an array using the [[attribute handles|Attribute Handles]]
 ```mina
 array_a:len     // length: 3 entries
 array_a:size    // total size: 6 bytes
@@ -84,7 +84,7 @@ unsafe ptr pointer_x      = null;                 // void pointer to null
 unsafe ptr pointer_y(i32) = null;                 // i32 pointer to null
 unsafe ptr pointer_z(my_struct, 1024) = 0xFE78A2; // points to memory location specified and maps it as an array of type 'my_struct' with a length of 1024
 ```
-You can get information about a pointer using the [attribute handles](#attribute-handles)
+You can get information about a pointer using the [[attribute handles|Attribute Handles]]
 
 
 ### Strings
@@ -131,21 +131,9 @@ struct bitmap {
 };
 ```
 
-You can get information about a struct or union using the [attribute handles](#attribute-handles)
+You can get information about a struct or union using the [[attribute handles|Attribute Handles]]
 
 
-## Attribute Handles
-You can get information about any variable by using the attribute handles. These are in most cases calculated at compile time, except for dynamic values that couldn't be determined at compile time.
-
-| Handle | Description |
-| ------ | ------ |
-| `:type` | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
-| `:name` | Returns name of variable, function or type |
-| `:size` | Size of variable, whole collection or type in bytes |
-| `:len` | Length (number of entries) of collection (1 for scalar variables) |
-| `:cap` | Capacity (number of entries) of collection (1 for scalar variables) |
-| `:align` | Alignment of struct members in bytes (usually size of biggest type) |
-| `:offset` | Offset of member within struct in bytes+bits |
 
 ```mina
 variable:type  // type of "variable"
