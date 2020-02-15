@@ -1,5 +1,3 @@
-
-
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
