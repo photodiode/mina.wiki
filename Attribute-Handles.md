@@ -4,13 +4,13 @@ You can get information about any variable, type and function by using the attri
 
 | Handle | Description |
 | ------ | ------ |
-| [`:type`](#:type) | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
-| `:name` | Returns name of variable, function or type |
-| `:size` | Size of variable, whole collection or type in bytes |
-| `:len` | Length (number of entries) of collection (1 for scalar variables) |
-| `:cap` | Capacity (number of entries) of collection (1 for scalar variables) |
-| `:align` | Alignment of struct members in bytes (usually size of biggest type) |
-| `:offset` | Offset of member within struct in bytes+bits |
+| [`:type`](#type) | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
+| [`:name`](#name) | Returns name of variable, function or type |
+| [`:size`](#size) | Size of variable, whole collection or type in bytes |
+| [`:len`](#len) | Length (number of entries) of collection (1 for scalar variables) |
+| [`:cap`](#cap) | Capacity (number of entries) of collection (1 for scalar variables) |
+| [`:align`](#align) | Alignment of struct members in bytes (usually size of biggest type) |
+| [`:offset`](#offset) | Offset of member within struct in bytes+bits |
 
 
 #### :type
