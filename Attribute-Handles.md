@@ -1,6 +1,6 @@
 **`[ WORK IN PROGRESS ]`**
 
-You can get information about any variable, type and function by using the attribute handles. These are in most cases calculated at compile time, except for dynamic values that couldn't be determined at compile time.
+You can get information about any variable, type and function by using the attribute handles. There are, if possible, calculated at compile time.
 
 | Handle | Description |
 | ------ | ------ |
@@ -12,12 +12,60 @@ You can get information about any variable, type and function by using the attri
 | `:align` | Alignment of struct members in bytes (usually size of biggest type) |
 | `:offset` | Offset of member within struct in bytes+bits |
 
+
+#### :type
 ```mina
-variable:type  // type of "variable"
-func:name      // name of "func"
-array:size     // size in bytes of "array" (both stack and heap)
-array:len      // number of entries in "array"
-string:cap     // number of pre-allocated entries in "string"
-vec3:align     // alignment of members in struct type "vec3" in bytes
-vec4.z:offset  // offset of member "z" within struct type "vec4" in bytes (+bits if using bit fields)
+u64 var = 43;
+
+fmt.println(var:type);    // "u64"
+if (var:type == u64) /* do something */ ;
 ```
+
+#### :name
+```mina
+fnc func() { /* code */ }
+
+fmt.println(func:name);  // "func"
+if (func:name == "func") /* do something */ ;
+```
+
+#### :size
+```mina
+u16 array[256, 2048];
+
+fmt.println(array:size); // "512" (bytes)
+fmt.println(var:size);   // "8" (bytes)
+```
+
+#### :len
+```mina
+str hello = "Hello, World!";
+
+fmt.println(hello:len);  // "13"
+fmt.println(array:len);  // "256" (entries)
+fmt.println(var:len);    // "1"
+```
+
+#### :cap
+```mina
+fmt.println(array:cap);  // "2048"
+fmt.println(var:len);    // "1"
+```
+
+#### :align
+```mina
+struct bitmap {
+	u16	width, height;
+	ptr	data(rgb_t);
+};
+
+fmt.println(bitmap:align); // "8" (bytes)
+```
+
+#### :offset
+```mina
+bitmap image;
+fmt.println(image.data:offset); // "8:0" (bytes:bits)
+```
+
+> Should there be more for function parameters and such? That might be pushing it.. or maybe not. I don't know
