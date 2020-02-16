@@ -4,7 +4,7 @@ You can get information about any variable, type and function by using the attri
 
 | Handle | Description |
 | ------ | ------ |
-| `:type` | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
+| [`:type`](#:type) | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
 | `:name` | Returns name of variable, function or type |
 | `:size` | Size of variable, whole collection or type in bytes |
 | `:len` | Length (number of entries) of collection (1 for scalar variables) |
@@ -31,6 +31,7 @@ if (func:name == "func") /* do something */ ;
 
 #### :size
 ```mina
+u64 var = 43;
 u16 array[256, 2048];
 
 fmt.println(array:size); // "512" (bytes)
@@ -39,6 +40,8 @@ fmt.println(var:size);   // "8" (bytes)
 
 #### :len
 ```mina
+u64 var = 43;
+u16 array[256, 2048];
 str hello = "Hello, World!";
 
 fmt.println(hello:len);  // "13"
@@ -48,8 +51,11 @@ fmt.println(var:len);    // "1"
 
 #### :cap
 ```mina
+u64 var = 43;
+u16 array[256, 2048];
+
 fmt.println(array:cap);  // "2048"
-fmt.println(var:len);    // "1"
+fmt.println(var:cap);    // "1"
 ```
 
 #### :align
