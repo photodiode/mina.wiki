@@ -38,13 +38,21 @@ fn (v3f mut vec).mulf(f64 value) {
 	vec.z *= value;
 }
 
+fn (v3f v0).add(v3f v1) v3f {
+	return v3f{
+		v0.x + v1.x,
+		v0.y + v1.y,
+		v0.z + v1.z
+	};
+}
+
 fn main() {
 	v3f point = {1, 0, 0};
 	point.mulf(2);
+	point = point.add(v3f{0, 3, 0});
 
 	fmt.println("{}: {}", point.x:name, point.x);   // point.x: 2
+	fmt.println("{}: {}", point.y:name, point.y);   // point.y: 3
 }
 ```
 > `fn v3f.mulf(f64 v) { this.x *= v; etc... }` could also work, but I don't much like the sudden appearance of a variable you didn't create yourself. Also how would you know if it's mutable or not.
-
-> Another note for this example is the `point.x:name` part. Would that resolve to "point.x" or just "x"? Probably "point.x", right?
