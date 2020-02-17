@@ -23,10 +23,16 @@ if (var:type == u64) /* do something */ ;
 
 #### :name
 ```mina
-fnc func() { /* code */ }
+struct bitmap {
+	u16	width, height;
+	ptr	data(rgb_t);
+};
+
+fn func() { /* code */ }
+bitmap image;
 
 fmt.println(func:name);  // "func"
-if (func:name == "func") /* do something */ ;
+fmt.println(image.width:name);  // "image.width"
 ```
 
 #### :size
