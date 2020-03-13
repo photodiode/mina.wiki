@@ -1,3 +1,5 @@
+
+
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
@@ -18,16 +20,16 @@ To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
 | 32-bit | `i32`  | `u32`  | `f32`  | `c32`  |
 | 64-bit | `i64`  | `u64`  | `f64`  |
 | 128-bit | `i128` | `u128` |
-| Architecture | `int` | `uint` | `float`
+| Architecture | `ixx` | `uxx` | `fxx`
 
-> Not sure about the native float alternative
+> Not sure about a native float alternative
 
 Examples of declaring variables:
 
 ```mina
 i32  integer  = 42;
 f64  floating = 3.1415;
-uint unsigned = 127;    // unsigned integer with the same size as the architecture
+uxx  unsigned = 127;    // unsigned integer with the same size as the architecture
 ```
 
 ```mina
@@ -63,35 +65,35 @@ array_a[0]:size // entry size: 2 bytes
 > If the size/length/etc can't be determined at compile time an invisible variable will be made to store it
 
 
-## Pointers
-Pointers are defined as a special type `ptr` pointing to some memory. It also contains information about the data it points to like type, length, capacity, etc..
-> I am proposing this to keep heap allocated memory special so you can't do dangerous things so easily with pointers. You can still do it but you have to admit you're doing something unsafe each time :\^)
-> I am wondering if it should be called something else than `ptr`, though.
+## Heap Memory
+Heap allocation (dynamic array) is done by a special type and variable declaration.
+> I am not sure what to call the type, it's going to be `mem` for now.
+> Other options are `lot`, `box`, `set`, `blk`
 
 ```mina
-ptr pointer_b(i16, 10);                 // allocates memory at runtime of size 10 * `i16`
-ptr pointer_c(f32, 1, 20);              // allocates memory at runtime of size 20 * `f32`, with current length set to 1
-ptr pointer_d(u8, size_var) = [255...]; // allocates memory at runtime of size 'size_var' and sets it to 255
+mem memory_a(i16, 10);                 // allocates memory at runtime of size 10 * `i16`
+mem memory_b(f32, 1, 20);              // allocates memory at runtime of size 20 * `f32`, with current length set to 1
+mem memory_c(u8, size_var) = [255...]; // allocates memory at runtime of size 'size_var' and sets it to 255
 
-ptr string(c16) = "こんにちは！";          // allocates memory at runtime for a c16 string of the same size as the literal
-
-ptr pointer_a = &integer_var;           // pointer to to some integer value, taking the type
+mem string(c16) = "こんにちは！";          // allocates memory at runtime for a c16 string of the same size as the literal
 
 // unsafe
-unsafe ptr pointer_x      = null;                 // void pointer to null
-unsafe ptr pointer_y(i32) = null;                 // i32 pointer to null
-unsafe ptr pointer_z(my_struct, 1024) = 0xFE78A2; // points to memory location specified and maps it as an array of type 'my_struct' with a length of 1024
+unsafe mem sprite_memory(sprite_struct, 1024) = 0xFE78A2; // points to memory location specified and maps it as an array of type 'my_struct' with a length of 1024
 ```
-You can get information about a pointer using the [[attribute handles|Attribute Handles]]
+You can get information about a heap allocation using the [[attribute handles|Attribute Handles]]
 
 
 ### Strings
-The string type `str` is an alias for `ptr(c32)`
+The string type `str` is an alias for `mem(c32)`
 ```mina
 str string = "Hello";
 string.append(", World!");
 ```
 > As you can see I am wondering about built in operations for heap arrays and such.
+
+
+## Pointers
+> Not sure if I want or actually need pointers. Lots to consider here.
 
 
 ## Structs and Unions
@@ -102,14 +104,14 @@ union v2f {
 	struct { f64 x, y; };
 	struct { f64 u, v; };
 	struct { f64 w, h; };
-	f64[2]; // this might be stupid
+	f64[2]; // anonymous array
 };
 
 v2f point = {16, 42};
 
 point.x           // 16
 point.v           // 42
-point[1]          // 42 (stupid?)
+point[1]          // 42
 
 point.h:offset    // 8 bytes (size of f64)
 point:align       // 8 bytes (size of f64)
