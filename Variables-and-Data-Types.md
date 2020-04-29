@@ -93,7 +93,32 @@ string.append(", World!");
 
 
 ## Pointers
-> Not sure if I want or actually need pointers. Lots to consider here.
+```mina
+unsafe u8 mut ref uart[8]    = 0x100000000;
+unsafe u8 mut ref heap[4096] = 0x80007A000;
+
+       u32 a = 56;
+       u32 ref b = a:ref; // b points to a
+unsafe u32 ref c = a;     // address of c is 56
+
+unsafe b:ref = a;         // address of b is set to 56
+       b:ref = c:ref;     // b is set to point to a;
+```
+
+```mina
+fn test(i32 mut ref value) {
+
+	value = 42;
+}
+
+fn main() {
+
+	i32 mut number = 15;
+
+	test(number:ref);
+	// 'number' is now 42 here
+}
+```
 
 
 ## Structs and Unions
