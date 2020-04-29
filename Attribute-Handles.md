@@ -11,6 +11,7 @@ You can get information about any variable, type and function by using the attri
 | [`:cap`](#cap) | Capacity (number of entries) of collection (1 for scalar variables) |
 | [`:align`](#align) | Alignment of struct members in bytes (usually size of biggest type) |
 | [`:offset`](#offset) | Offset of member within struct in bytes+bits |
+| [`:ref`](#ref) | Returns the address of the variable |
 
 
 #### :type
@@ -81,3 +82,6 @@ fmt.println(image.data:offset); // "8:0" (bytes:bits)
 ```
 
 > Should there be more for function parameters and such? That might be pushing it.. or maybe not. I don't know
+
+#### :ref
+Returns the address, or reference, of a variable.
