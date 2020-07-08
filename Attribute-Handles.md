@@ -4,7 +4,7 @@ You can get information about any variable, type and function by using the attri
 
 | Handle | Description |
 | ------ | ------ |
-| [`:type`](#type) | Type of variable or function. `i32`, `f16`, `ptr-c8`, `ptr-void`, etc.. |
+| [`:type`](#type) | Type of variable or function. `i32`, `f16`, `c8-ref`, `void-ref`, etc.. |
 | [`:name`](#name) | Returns name of variable, function or type |
 | [`:size`](#size) | Size of variable, whole collection or type in bytes |
 | [`:len`](#len) | Length (number of entries) of collection (1 for scalar variables) |
@@ -84,4 +84,4 @@ fmt.println(image.data:offset); // "8:0" (bytes:bits)
 > Should there be more for function parameters and such? That might be pushing it.. or maybe not. I don't know
 
 #### :ref
-Returns the address, or reference, of a variable.
+Returns the address (reference) of a variable.
