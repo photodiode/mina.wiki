@@ -1,10 +1,8 @@
-
-
 **`[ WORK IN PROGRESS ]`**
 
 Variables are declared the same way as in C: `type name = value;`    
 There is no special keyword like 'var' or 'let' because what type a variable is should be in focus.
-> I get that in cases the type name isn't really relevant, like in file io where doing `let file = open("somefile.txt");` would be more convenient than looking up what the special file variable type is called e.g. `file_t file = open("somefile.txt");` but starting with the type in a declaration just seems so much more tidy to me.
+> In some cases the ype isn't really relevant, like in file io where doing `let file = open("somefile.txt");` would be more convenient than looking up what the special file variable type is called e.g. `file_t file = open("somefile.txt");` but starting with the type in a declaration just seems so much more tidy to me, and makes it very clear what the code does.
 
 Variables are immutable by default.    
 To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
@@ -13,28 +11,25 @@ To make a variable mutable use the `mut` keyword: `i32 mut var = 42;`
 
 
 ## Scalar Types
-| Size | Signed Integer | Unsigned Integer | Floating Point | Character |
-| ------ | ------ | ------ | ------ | ------ |
-| 8-bit  | `i8`   | `u8`   | `f8`   | `c8`   |
-| 16-bit | `i16`  | `u16`  | `f16`  | `c16`  |
-| 32-bit | `i32`  | `u32`  | `f32`  | `c32`  |
-| 64-bit | `i64`  | `u64`  | `f64`  |
-| 128-bit | `i128` | `u128` |
-| Architecture | `ixx` | `uxx` | `fxx`
+| Size         | Signed Integer | Unsigned Integer | Floating Point | Character |
+| ------------ | -------------- | ---------------- | -------------- | --------- |
+| 8-bit        | `i8`           | `u8`             | `f8`           | `c8`      |
+| 16-bit       | `i16`          | `u16`            | `f16`          | `c16`     |
+| 32-bit       | `i32`          | `u32`            | `f32`          | `c32`     |
+| 64-bit       | `i64`          | `u64`            | `f64`          |
+| 128-bit      | `i128`         | `u128`           |
+| Architecture | `ixx`          | `uxx`            | `fxx`          |
 
 > Not sure about a native float alternative
 
 Examples of declaring variables:
 
 ```mina
-i32  integer  = 42;
-f64  floating = 3.1415;
-uxx  unsigned = 127;    // unsigned integer with the same size as the architecture
-```
-
-```mina
-c8  character = 'A';  // can hold all ascii characters
-c32 character = 'あ'; // can hold any unicode character
+i32 integer   = 42;
+f64 floating  = 3.1415;
+uxx unsigned  = 127;	// unsigned integer with the same size as the architecture
+c8  character = 'A';	// can hold all ascii characters
+c32 character = 'あ';	// can hold any unicode character
 ```
 
 ### Boolean Type
@@ -66,25 +61,25 @@ array_a[0]:size // entry size: 2 bytes
 
 
 ## Heap Memory
-Heap allocation (dynamic array) is done by a special type and variable declaration.
-> I am not sure what to call the type, it's going to be `mem` for now.
-> Other options are `lot`, `box`, `set`, `blk`
+Heap allocation (dynamic array) is done the same way as a static array, but with the use of the `heap` keyword.
 
 ```mina
-mem memory_a(i16, 10);                 // allocates memory at runtime of size 10 * `i16`
-mem memory_b(f32, 1, 20);              // allocates memory at runtime of size 20 * `f32`, with current length set to 1
-mem memory_c(u8, size_var) = [255...]; // allocates memory at runtime of size 'size_var' and sets it to 255
+i16 heap memory_a[10];			// allocates memory at runtime of size 10 * `i16`
+f32 heap memory_b[1, 20];		// allocates memory at runtime of size 20 * `f32`, with current length set to 1
+u8  heap memory_c[size_var] = [255...];	// allocates memory at runtime of size 'size_var' and sets it to 255
 
-mem string(c16) = "こんにちは！";          // allocates memory at runtime for a c16 string of the same size as the literal
+c16 heap string = "こんにちは！";		// allocates memory at runtime for a c16 string of the same size as the literal
 
 // unsafe
-unsafe mem sprite_memory(sprite_struct, 1024) = 0xFE78A2; // points to memory location specified and maps it as an array of type 'my_struct' with a length of 1024
+unsafe b8_sprite heap sprite_memory[1024] = 0xFE78A2; // points to memory location specified and maps it as a dynamic array of type 'b8_sprite' with a length of 1024
 ```
+Being dynamic the allocations can be resized, probably using something like `array.resize(new_size);`
+
 You can get information about a heap allocation using the [[attribute handles|Attribute Handles]]
 
 
 ### Strings
-The string type `str` is an alias for `mem(c32)`
+The string type `str` is an alias for `c32 heap`
 ```mina
 str string = "Hello";
 string.append(", World!");
